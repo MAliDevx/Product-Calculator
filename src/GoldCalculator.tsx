@@ -39,7 +39,6 @@ function PrintableInvoice({
     { src: image3, label: 'Non KDM' },
   ]
 
-  // Measure actual thead height → set spacer to exactly match
   const theadRef = useRef<HTMLTableSectionElement>(null)
   const spacerRef = useRef<HTMLDivElement>(null)
 
@@ -60,10 +59,10 @@ function PrintableInvoice({
       {/* Header */}
       <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', borderBottom: '3px solid #c9a030', paddingBottom: '14px', marginBottom: '16px' }}>
         <div>
-          <div style={{ fontSize: '22px', fontWeight: 'bold', color: '#8a6000' }}>✦ MyGold Prime</div>
-          <div style={{ fontSize: '11px', color: '#888', marginTop: '3px', letterSpacing: '0.06em' }}>PURITY ESTIMATION RECEIPT</div>
+          <div style={{ fontSize: '28px', fontWeight: 'bold', color: '#8a6000' }}>✦ MyGold Prime</div>
+          <div style={{ fontSize: '16px', color: '#4e4e4e', marginTop: '3px', letterSpacing: '0.06em' }}>PURITY ESTIMATION RECEIPT</div>
         </div>
-        <div style={{ textAlign: 'right', fontSize: '12px', color: '#666', lineHeight: '1.9' }}>
+        <div style={{ textAlign: 'right', fontSize: '15px', color: '#363636', lineHeight: '1.9' }}>
           <div><b>Date:</b> {today}</div>
           <div><b>Ref#:</b> GLD-{Date.now().toString().slice(-6)}</div>
         </div>
@@ -74,16 +73,16 @@ function PrintableInvoice({
         <tbody>
           <tr style={{ background: '#fffbef' }}>
             {[['Customer Name', name || '-'], ['Phone', phone || '-'], ['City', city || '-']].map(([l, v]) => (
-              <td key={l} style={{ padding: '10px 14px', width: '33%' }}>
-                <div style={{ fontSize: '10px', textTransform: 'uppercase', letterSpacing: '0.08em', color: '#8a6000', marginBottom: '3px', fontWeight: 600 }}>{l}</div>
-                <div style={{ fontSize: '14px', fontWeight: 500 }}>{v}</div>
+              <td key={l} style={{ padding: '12px 16px', width: '33%' }}>
+                <div style={{ fontSize: '12px', textTransform: 'uppercase', letterSpacing: '0.08em', color: '#8a6000', marginBottom: '4px', fontWeight: 600 }}>{l}</div>
+                <div style={{ fontSize: '16px', fontWeight: 500 }}>{v}</div>
               </td>
             ))}
           </tr>
         </tbody>
       </table>
 
-      {/* Weight + Rate + Total */}
+      {/* Weight + Rate */}
       <table style={{ width: '100%', borderCollapse: 'collapse', marginBottom: '16px' }}>
         <tbody>
           <tr>
@@ -91,9 +90,9 @@ function PrintableInvoice({
               ['Weight', `${weight} grams`],
               ['Rate / gram', `₹ ${fmt(rate)}`],
             ].map(([l, v], i) => (
-              <td key={l} style={{ padding: '10px 14px', border: '1px solid #ddd', width: '33%', background: i === 2 ? '#fffbef' : '#fff' }}>
-                <div style={{ fontSize: '10px', textTransform: 'uppercase', color: '#8a6000', marginBottom: '4px', fontWeight: 600 }}>{l}</div>
-                <div style={{ fontSize: '16px', fontWeight: 'bold', color: i === 2 ? '#8a6000' : '#111' }}>{v}</div>
+              <td key={l} style={{ padding: '12px 16px', border: '1px solid #ddd', width: '50%', background: '#fff' }}>
+                <div style={{ fontSize: '12px', textTransform: 'uppercase', color: '#8a6000', marginBottom: '4px', fontWeight: 600 }}>{l}</div>
+                <div style={{ fontSize: '18px', fontWeight: 'bold', color: '#111' }}>{v}</div>
               </td>
             ))}
           </tr>
@@ -109,8 +108,8 @@ function PrintableInvoice({
         }
 
         .inv-img-cell {
-          width: 96px;
-          padding-right: 8px;
+          width: 110px;
+          padding-right: 10px;
           box-sizing: border-box;
           display: flex;
           align-items: stretch;
@@ -127,7 +126,7 @@ function PrintableInvoice({
           flex: 1;
           display: flex;
           flex-direction: column;
-          gap: 3px;
+          gap: 4px;
         }
 
         .inv-img-card {
@@ -135,12 +134,13 @@ function PrintableInvoice({
           display: flex;
           flex-direction: column;
           justify-content: center;
-          border: 1px solid #ddd;
           background: #fffbef;
           border: 1px solid #e8d98a;
           border-radius: 5px;
-          padding: 3px;
-          font-size: 14px;
+          padding: 4px;
+          font-size: 13px;
+          font-weight: 600;
+          color: #8a6000;
         }
 
         .inv-table-cell {
@@ -155,25 +155,26 @@ function PrintableInvoice({
           border-collapse: collapse;
         }
 
-        .inv-ptable thead {
-          vertical-align: top;
-        }
-
-        .inv-ptable tbody {
-          vertical-align: top;
-        }
+        .inv-ptable thead { vertical-align: top; }
+        .inv-ptable tbody { vertical-align: top; }
 
         .inv-ptable th,
         .inv-ptable td {
-          padding: 8px 10px;
+          padding: 11px 13px;
           border: 1px solid #ddd;
-          font-size: 12px;
+          font-size: 14px;
           vertical-align: middle;
         }
 
         .inv-ptable th {
           background: #f5f5f5;
-          font-weight: 600;
+          font-weight: 700;
+          font-size: 14px;
+        }
+
+        .inv-ptable td.amt {
+          font-weight: 700;
+          color: #8a6000;
         }
 
         @media (max-width: 480px) {
@@ -186,7 +187,7 @@ function PrintableInvoice({
           .inv-img-card   { flex: 1; }
           .inv-img-card img { height: 48px; flex: none; width: 100%; }
           .inv-ptable th,
-          .inv-ptable td  { padding: 6px 7px; font-size: 11px; }
+          .inv-ptable td  { padding: 8px 9px; font-size: 13px; }
         }
       `}</style>
 
@@ -211,7 +212,7 @@ function PrintableInvoice({
             <thead ref={theadRef}>
               <tr>
                 <th>Quality</th>
-                <th>Purity</th>
+                <th>Pure Gold (g)</th>
                 <th>Total Amount</th>
               </tr>
             </thead>
@@ -219,8 +220,13 @@ function PrintableInvoice({
               {PURITY_ROWS.map((r, i) => (
                 <tr key={r.label} style={{ background: i % 2 === 0 ? '#fff' : '#fafafa' }}>
                   <td>{r.label}</td>
-<td>{weight > 0 ? (r.purity * weight +'00') : (r.purity )}</td>         
-          <td className="amt">₹ {fmt(rate * weight * r.purity)}</td>
+                  <td>
+                    {weight > 0
+                      ? Number(r.purity * weight).toFixed(3)
+                      : (r.purity * 100).toFixed(0)
+                    }
+                  </td>
+                  <td className="amt">₹ {fmt(rate * weight * r.purity)}</td>
                 </tr>
               ))}
             </tbody>
@@ -229,17 +235,17 @@ function PrintableInvoice({
       </div>
 
       {/* Notes */}
-      <div style={{ marginTop: '12px', borderTop: '1px solid #eee', paddingTop: '12px' }}>
-        <div style={{ fontWeight: 700, fontSize: '12px', color: '#333', marginBottom: '6px' }}>షరతులు మరియు నిబంధనలు:</div>
-        <ol style={{ paddingLeft: '18px', margin: 0 }}>
+      <div style={{ marginTop: '14px', borderTop: '1px solid #eee', paddingTop: '14px' }}>
+        <div style={{ fontWeight: 700, fontSize: '14px', color: '#333', marginBottom: '8px' }}>షరతులు మరియు నిబంధనలు:</div>
+        <ol style={{ paddingLeft: '20px', margin: 0 }}>
           {NOTES.map((n, i) => (
-            <li key={i} style={{ fontSize: '11px', color: '#444', marginBottom: '3px', lineHeight: 1.6 }}>{n}</li>
+            <li key={i} style={{ fontSize: '13px', color: '#000000', marginBottom: '5px', lineHeight: 1.7 }}>{n}</li>
           ))}
         </ol>
       </div>
 
       {/* Footer */}
-      <div style={{ display: 'flex', justifyContent: 'space-between', marginTop: '20px', fontSize: '11px', color: '#aaa', borderTop: '1px solid #eee', paddingTop: '10px' }}>
+      <div style={{ display: 'flex', justifyContent: 'space-between', marginTop: '24px', fontSize: '15px', color: '#222222', borderTop: '1px solid #eee', paddingTop: '12px' }}>
         <span>సంస్థ ప్రతినిధి సంతకం</span>
         <span>విక్రేత సంతకం</span>
       </div>
