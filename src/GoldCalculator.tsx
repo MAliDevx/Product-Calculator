@@ -89,7 +89,7 @@ function PrintableInvoice({
             {[
               ['Weight', `${weight} grams`],
               ['Rate / gram', `₹ ${fmt(rate)}`],
-            ].map(([l, v], i) => (
+            ].map(([l, v]) => (
               <td key={l} style={{ padding: '12px 16px', border: '1px solid #ddd', width: '50%', background: '#fff' }}>
                 <div style={{ fontSize: '12px', textTransform: 'uppercase', color: '#8a6000', marginBottom: '4px', fontWeight: 600 }}>{l}</div>
                 <div style={{ fontSize: '18px', fontWeight: 'bold', color: '#111' }}>{v}</div>
