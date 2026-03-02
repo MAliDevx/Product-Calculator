@@ -179,7 +179,7 @@ export default function GoldCalculator() {
   const r = Number(rate||0)
 
   /* ── Shared: open invoice in popup window ──────────── */
-  function openInvoiceWindow(autoPrint: boolean, autoDownload: boolean) {
+  function openInvoiceWindow(autoPrint: boolean) {
     const content = printRef.current?.innerHTML
     if (!content) return
     const win = window.open('', '_blank', 'width=900,height=750')
@@ -230,7 +230,7 @@ export default function GoldCalculator() {
 
   /* ── Print ──────────────────────────────────────────── */
   function handlePrint() {
-    openInvoiceWindow(true, false)
+    openInvoiceWindow(true)
   }
 
   /* ── PDF: render to canvas then save via jsPDF ──────── */
@@ -277,7 +277,6 @@ export default function GoldCalculator() {
         windowWidth: 794,
       })
 
-      const imgData = canvas.toDataURL('image/jpeg', 0.98)
       const { jsPDF } = (window as any).jspdf
       const pdf = new jsPDF({ unit: 'mm', format: 'a4', orientation: 'portrait' })
 
@@ -340,12 +339,12 @@ export default function GoldCalculator() {
   }
 
   return (
-    <div style={{ minHeight:'100vh', background:'#f8f4e8', fontFamily:"'Segoe UI',Arial,sans-serif", padding:'24px 16px' }}>
+    <div style={{ minHeight:'100vh', background:'rgb(248, 244, 232)', fontFamily:"'Segoe UI',Arial,sans-serif", padding:'24px 16px' }}>
       <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet"/>
 
       {/* Page title */}
       <div style={{ textAlign:'center', marginBottom:'28px' }}>
-        <h1 style={{ fontFamily:"'Playfair Display',serif", fontSize:'clamp(1.6rem,5vw,2.4rem)', color:'#7a5500', margin:0 }}>✦ Gold Invoice Calculator</h1>
+        <h1 style={{ fontFamily:"'Playfair Display',serif", fontSize:'clamp(1.6rem,5vw,2.4rem)', color:'#7a5500', margin:0 }}>✦ Invoice Calculator</h1>
         <p style={{ color:'#a08040', fontSize:'13px', marginTop:'6px', letterSpacing:'0.1em' }}>PURITY ESTIMATION & RECEIPT GENERATOR</p>
       </div>
 
@@ -371,9 +370,6 @@ export default function GoldCalculator() {
               />
             </div>
           ))}
-
-          <div style={{ height:'1px', background:'#f0e0a0', margin:'18px 0' }}/>
-          <h3 style={{ fontFamily:"'Playfair Display',serif", color:'#7a5500', fontSize:'1.05rem', margin:'0 0 16px' }}>Gold Details</h3>
 
           <div style={{ marginBottom:'14px' }}>
             <label style={labelStyle}>Weight</label>
