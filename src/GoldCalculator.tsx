@@ -221,11 +221,8 @@ function PrintableInvoice({
                 <tr key={r.label} style={{ background: i % 2 === 0 ? '#fff' : '#fafafa' }}>
                   <td>{r.label}</td>
                   <td>
-                    {weight > 0
-                      ? Number(r.purity * weight).toFixed(3)
-                      : (r.purity * 100).toFixed(0)
-                    }
-                  </td>
+  {(weight > 0 ? r.purity * weight : r.purity).toFixed(2)}
+</td>
                   <td className="amt">₹ {fmt(rate * weight * r.purity)}</td>
                 </tr>
               ))}
