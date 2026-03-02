@@ -100,95 +100,82 @@ function PrintableInvoice({
         </tbody>
       </table>
 
-      {/*
-        ALIGNMENT:
-        - CSS display:table layout → both cells share the same height
-        - Left cell: flex column with [spacer] + [3 cards flex:1]
-        - spacer height = theadRef.getBoundingClientRect().height (measured via useLayoutEffect)
-        - Result: each card aligns perfectly with its corresponding tbody row
-      */}
       <style>{`
         .inv-outer {
-  display: flex;
-  width: 100%;
-  margin-bottom: 6px;
-  align-items: stretch;   /* equal height */
-}
+          display: flex;
+          width: 100%;
+          margin-bottom: 6px;
+          align-items: stretch;
+        }
 
-/* LEFT IMAGE COLUMN */
-.inv-img-cell {
-  width: 96px;
-  padding-right: 8px;
-  box-sizing: border-box;
-  display: flex;
-  align-items: stretch;
-}
+        .inv-img-cell {
+          width: 96px;
+          padding-right: 8px;
+          box-sizing: border-box;
+          display: flex;
+          align-items: stretch;
+        }
 
-.inv-img-col {
-  display: flex;
-  flex-direction: column;
-  width: 100%;
-  height: 100%;
-}
+        .inv-img-col {
+          display: flex;
+          flex-direction: column;
+          width: 100%;
+          height: 100%;
+        }
 
-.inv-cards-wrap {
-  flex: 1;
-  display: flex;
-  flex-direction: column;
-  gap: 3px;
-}
+        .inv-cards-wrap {
+          flex: 1;
+          display: flex;
+          flex-direction: column;
+          gap: 3px;
+        }
 
-/* 🔥 VERY IMPORTANT FIX */
-.inv-img-card {
-  flex: 1;
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
-  border: 1px solid #ddd; 
+        .inv-img-card {
+          flex: 1;
+          display: flex;
+          flex-direction: column;
+          justify-content: center;
+          border: 1px solid #ddd;
+          background: #fffbef;
+          border: 1px solid #e8d98a;
+          border-radius: 5px;
+          padding: 3px;
+          font-size: 14px;
+        }
 
-      background: #fffbef;
-    border: 1px solid #e8d98a;
-    border-radius: 5px;
-    padding: 3px;
-    font-size: 14px;
-  
-}
+        .inv-table-cell {
+          flex: 1;
+          display: flex;
+          align-items: stretch;
+        }
 
-/* RIGHT TABLE COLUMN */
-.inv-table-cell {
-  flex: 1;
-  display: flex;
-  align-items: stretch;
-}
+        .inv-ptable {
+          width: 100%;
+          height: 100%;
+          border-collapse: collapse;
+        }
 
-.inv-ptable {
-  width: 100%;
-  height: 100%;
-  border-collapse: collapse;
-}
+        .inv-ptable thead {
+          vertical-align: top;
+        }
 
-/* 🔥 THIS FIXES TOP ALIGNMENT */
-.inv-ptable thead {
-  vertical-align: top;
-}
+        .inv-ptable tbody {
+          vertical-align: top;
+        }
 
-.inv-ptable tbody {
-  vertical-align: top;
-}
+        .inv-ptable th,
+        .inv-ptable td {
+          padding: 8px 10px;
+          border: 1px solid #ddd;
+          font-size: 12px;
+          vertical-align: middle;
+        }
 
-.inv-ptable th,
-.inv-ptable td {
-  padding: 8px 10px;
-  border: 1px solid #ddd;
-  font-size: 12px;
-  vertical-align: middle;
-}
+        .inv-ptable th {
+          background: #f5f5f5;
+          font-weight: 600;
+        }
 
-.inv-ptable th {
-  background: #f5f5f5;
-  font-weight: 600;
-}
-        /* Mobile: images go horizontal above the table */
         @media (max-width: 480px) {
           .inv-outer      { display: block !important; }
           .inv-img-cell   { display: block !important; width: 100% !important; padding-right: 0 !important; margin-bottom: 8px; }
@@ -207,7 +194,6 @@ function PrintableInvoice({
         {/* Left: image column */}
         <div className="inv-img-cell">
           <div className="inv-img-col">
-            {/* Spacer height matched to thead via JS */}
             <div className="inv-cards-wrap">
               {IMG_DATA.map(img => (
                 <div key={img.label} className="inv-img-card">
@@ -233,8 +219,8 @@ function PrintableInvoice({
               {PURITY_ROWS.map((r, i) => (
                 <tr key={r.label} style={{ background: i % 2 === 0 ? '#fff' : '#fafafa' }}>
                   <td>{r.label}</td>
-                  <td>{(r.purity * 100).toFixed(0)}</td>
-                  <td className="amt">₹ {fmt(rate * weight * r.purity)}</td>
+<td>{weight > 0 ? (r.purity * weight +'00') : (r.purity )}</td>         
+          <td className="amt">₹ {fmt(rate * weight * r.purity)}</td>
                 </tr>
               ))}
             </tbody>
@@ -349,7 +335,6 @@ export default function GoldCalculator() {
     document.body.appendChild(clone)
     await new Promise(r => setTimeout(r, 200))
 
-    // Re-sync spacer in clone before screenshot
     const cloneThead = clone.querySelector('.inv-ptable thead') as HTMLElement | null
     const cloneSpacer = clone.querySelector('.inv-spacer') as HTMLElement | null
     if (cloneThead && cloneSpacer) {
@@ -455,8 +440,6 @@ export default function GoldCalculator() {
               onBlur={e => (e.target.style.borderColor = '#e0d5b0')}
             />
           </div>
-
-        
 
           <div style={{ display: 'flex', gap: '10px' }}>
             <button onClick={handlePrint} style={{ flex: 1, background: '#fff', border: '1.5px solid #c9a030', borderRadius: '9px', padding: '11px 8px', color: '#8a6000', fontWeight: 600, fontSize: '13px', cursor: 'pointer', display: 'flex', alignItems: 'center', justifyContent: 'center', gap: '6px' }}>
