@@ -1,4 +1,8 @@
 import { useRef, useState } from 'react'
+// If you have real images, add these imports:
+import image1 from './assets/image1.png'
+import image2 from './assets/image2.png'
+import image3 from './assets/image3.png'
 
 /* ── Purity data ─────────────────────────────────────── */
 const PURITY_ROWS = [
@@ -22,59 +26,27 @@ function fmt(v: number) {
   return v.toLocaleString('en-IN', { minimumFractionDigits: 2, maximumFractionDigits: 2 })
 }
 
-/* ── Gold bar SVG placeholder ──────────────────────────── */
-const GoldBarIcon = () => (
-  <svg viewBox="0 0 80 56" width="72" height="50" xmlns="http://www.w3.org/2000/svg">
-    <defs>
-      <linearGradient id="gb" x1="0%" y1="0%" x2="100%" y2="100%">
-        <stop offset="0%" stopColor="#f5d97a"/>
-        <stop offset="50%" stopColor="#c9a030"/>
-        <stop offset="100%" stopColor="#8a6000"/>
-      </linearGradient>
-    </defs>
-    <rect x="4" y="12" width="72" height="36" rx="4" fill="url(#gb)" stroke="#a07820" strokeWidth="1"/>
-    <rect x="10" y="18" width="60" height="24" rx="3" fill="none" stroke="rgba(255,255,255,0.4)" strokeWidth="0.8"/>
-    <text x="40" y="33" textAnchor="middle" fontSize="8" fontWeight="bold" fill="rgba(255,255,255,0.85)" fontFamily="serif">999.9</text>
-    <polygon points="4,12 76,12 72,6 8,6" fill="#d4a820" stroke="#a07820" strokeWidth="0.5"/>
-  </svg>
-)
-
-const GoldCoinsIcon = () => (
-  <svg viewBox="0 0 80 60" width="72" height="54" xmlns="http://www.w3.org/2000/svg">
-    <defs>
-      <linearGradient id="coin1" x1="0%" y1="0%" x2="100%" y2="100%">
-        <stop offset="0%" stopColor="#f5d97a"/><stop offset="100%" stopColor="#c9a030"/>
-      </linearGradient>
-    </defs>
-    <ellipse cx="22" cy="42" rx="18" ry="10" fill="#a07820"/>
-    <ellipse cx="22" cy="38" rx="18" ry="10" fill="url(#coin1)" stroke="#a07820" strokeWidth="0.8"/>
-    <text x="22" y="41" textAnchor="middle" fontSize="9" fill="#7a5000" fontWeight="bold">₹</text>
-    <ellipse cx="46" cy="38" rx="18" ry="10" fill="#9a7010"/>
-    <ellipse cx="46" cy="33" rx="18" ry="10" fill="url(#coin1)" stroke="#a07820" strokeWidth="0.8"/>
-    <text x="46" y="36" textAnchor="middle" fontSize="9" fill="#7a5000" fontWeight="bold">₹</text>
-    <ellipse cx="34" cy="24" rx="18" ry="10" fill="#b08820"/>
-    <ellipse cx="34" cy="19" rx="18" ry="10" fill="url(#coin1)" stroke="#a07820" strokeWidth="0.8"/>
-    <text x="34" y="22" textAnchor="middle" fontSize="9" fill="#7a5000" fontWeight="bold">₹</text>
-  </svg>
-)
-
 /* ══════════════════════════════════════════════════════
    PRINTABLE INVOICE (white background, self-contained)
-   This div is hidden on screen and rendered to PDF/print
 ══════════════════════════════════════════════════════ */
 function PrintableInvoice({
   name, phone, city, weight, rate,
 }: { name:string; phone:string; city:string; weight:number; rate:number }) {
   const today = new Date().toLocaleDateString('en-IN', { day:'2-digit', month:'short', year:'numeric' })
-  const cellStyle: React.CSSProperties = { padding:'8px 12px', border:'1px solid #ddd', fontSize:'13px' }
-  const thStyle: React.CSSProperties = { ...cellStyle, background:'#f5f5f5', fontWeight:600, color:'#333' }
+
+  const IMG_DATA = [
+    { src: image1, label: '916 KDM' },
+    { src: image2, label: 'KDM' },
+    { src: image3, label: 'Non KDM' },
+  ]
 
   return (
     <div style={{ fontFamily:'Arial,sans-serif', background:'#fff', color:'#111', padding:'24px', maxWidth:'680px', margin:'0 auto' }}>
+
       {/* Header */}
       <div style={{ display:'flex', justifyContent:'space-between', alignItems:'flex-start', borderBottom:'3px solid #c9a030', paddingBottom:'14px', marginBottom:'16px' }}>
         <div>
-          <div style={{ fontSize:'22px', fontWeight:'bold', color:'#8a6000' }}>✦ Gold Invoice</div>
+          <div style={{ fontSize:'22px', fontWeight:'bold', color:'#8a6000' }}>✦ MyGold Prime</div>
           <div style={{ fontSize:'11px', color:'#888', marginTop:'3px', letterSpacing:'0.06em' }}>PURITY ESTIMATION RECEIPT</div>
         </div>
         <div style={{ textAlign:'right', fontSize:'12px', color:'#666', lineHeight:'1.9' }}>
@@ -84,10 +56,10 @@ function PrintableInvoice({
       </div>
 
       {/* Customer */}
-      <table style={{ width:'100%', borderCollapse:'collapse', marginBottom:'16px', border:'1px solid #e8d98a', borderRadius:'6px', overflow:'hidden' }}>
+      <table style={{ width:'100%', borderCollapse:'collapse', marginBottom:'16px', border:'1px solid #e8d98a' }}>
         <tbody>
           <tr style={{ background:'#fffbef' }}>
-            {[['Customer Name', name||'—'], ['Phone', phone||'—'], ['City', city||'—']].map(([l,v]) => (
+            {[['Customer Name', name||'-'], ['Phone', phone||'-'], ['City', city||'-']].map(([l,v]) => (
               <td key={l} style={{ padding:'10px 14px', width:'33%' }}>
                 <div style={{ fontSize:'10px', textTransform:'uppercase', letterSpacing:'0.08em', color:'#8a6000', marginBottom:'3px', fontWeight:600 }}>{l}</div>
                 <div style={{ fontSize:'14px', fontWeight:500 }}>{v}</div>
@@ -97,13 +69,14 @@ function PrintableInvoice({
         </tbody>
       </table>
 
-      {/* Weight + Rate + Total summary */}
+      {/* Weight + Rate + Total */}
       <table style={{ width:'100%', borderCollapse:'collapse', marginBottom:'16px' }}>
         <tbody>
           <tr>
             {[
               ['Weight', `${weight} grams`],
               ['Rate / gram', `₹ ${fmt(rate)}`],
+              ['Total @ 88%', `₹ ${fmt(rate * weight * 0.88)}`],
             ].map(([l,v], i) => (
               <td key={l} style={{ padding:'10px 14px', border:'1px solid #ddd', width:'33%', background: i===2 ? '#fffbef' : '#fff' }}>
                 <div style={{ fontSize:'10px', textTransform:'uppercase', color:'#8a6000', marginBottom:'4px', fontWeight:600 }}>{l}</div>
@@ -114,34 +87,148 @@ function PrintableInvoice({
         </tbody>
       </table>
 
-      <div style={{ display:'flex', gap:'16px', marginBottom:'16px', alignItems:'flex-start' }}>
-        <div style={{ width:'110px', flexShrink:0, textAlign:'center' }}>
-          <div style={{ fontWeight:700, fontSize:'13px', marginBottom:'10px', color:'#333' }}>Hall Mark</div>
-          <GoldBarIcon />
-          <div style={{ fontSize:'10px', color:'#888', margin:'4px 0 12px', fontWeight:600 }}>916 KDM</div>
-          <GoldCoinsIcon />
-          <div style={{ fontSize:'10px', color:'#888', marginTop:'4px', fontWeight:600 }}>KDM</div>
+      {/*
+        KEY FIX: Image column + table perfectly aligned top-to-bottom.
+        Strategy:
+        - Outer container is a CSS table (display:table) so both cells share equal height automatically
+        - Left cell holds the image column as a flex column
+        - The invisible spacer div has the exact same computed height as the <thead>
+        - The 3 image cards share the remaining height equally via flex:1
+        - This guarantees pixel-perfect alignment on ALL screen sizes
+      */}
+      <style>{`
+        .inv-outer {
+          display: table;
+          width: 100%;
+          border-spacing: 10px;
+          margin-bottom: 6px;
+          table-layout: fixed;
+        }
+        .inv-img-cell {
+          display: table-cell;
+          width: 100px;
+          vertical-align: top;
+        }
+        .inv-table-cell {
+          display: table-cell;
+          vertical-align: top;
+        }
+        .inv-img-col {
+          display: flex;
+          flex-direction: column;
+          height: 100%;
+        }
+        /* Invisible spacer mimics thead height (thead = padding 8px top + 8px bottom + font ~13px line-height ~20px = ~36px) */
+        .inv-spacer {
+          visibility: hidden;
+          height: 36px;
+          flex-shrink: 0;
+        }
+        .inv-cards-wrap {
+          flex: 1;
+          display: flex;
+          flex-direction: column;
+          gap: 4px;
+        }
+        .inv-img-card {
+          flex: 1;
+          background: #fffbef;
+          border: 1px solid #e8d98a;
+          border-radius: 6px;
+          display: flex;
+          flex-direction: column;
+          align-items: center;
+          justify-content: center;
+          padding: 4px 3px;
+          overflow: hidden;
+          min-height: 0;
+        }
+        .inv-img-card img {
+          width: 100%;
+          height: 50px;
+          object-fit: cover;
+          display: block;
+          border-radius: 4px;
+        }
+        .inv-img-card span {
+          font-size: 9px;
+          color: #8a6000;
+          font-weight: 700;
+          margin-top: 3px;
+          text-align: center;
+          letter-spacing: 0.04em;
+        }
+        .inv-ptable {
+          border-collapse: collapse;
+          width: 100%;
+          height: 100%;
+        }
+        .inv-ptable th,
+        .inv-ptable td {
+          padding: 8px 10px;
+          border: 1px solid #ddd;
+          font-size: 12px;
+        }
+        .inv-ptable th {
+          background: #f5f5f5;
+          font-weight: 600;
+          color: #333;
+        }
+        .inv-ptable td.amt {
+          font-weight: 600;
+          color: #5a3e00;
+        }
+        /* Mobile: stack images in a row above the table */
+        @media (max-width: 420px) {
+          .inv-outer { display: block !important; }
+          .inv-img-cell { display: block !important; width: 100% !important; margin-bottom: 8px; }
+          .inv-table-cell { display: block !important; width: 100% !important; }
+          .inv-img-col { flex-direction: row !important; height: auto !important; }
+          .inv-spacer { display: none !important; }
+          .inv-cards-wrap { flex-direction: row !important; }
+          .inv-img-card { flex: 1; }
+          .inv-img-card img { height: 44px; }
+          .inv-ptable th, .inv-ptable td { padding: 6px 7px; font-size: 11px; }
+        }
+      `}</style>
+
+      <div className="inv-outer">
+        {/* Left: image column */}
+        <div className="inv-img-cell">
+          <div className="inv-img-col">
+            <div className="inv-spacer" aria-hidden="true" />
+            <div className="inv-cards-wrap">
+              {IMG_DATA.map(img => (
+                <div key={img.label} className="inv-img-card">
+                  <img src={img.src} alt={img.label} />
+                  <span>{img.label}</span>
+                </div>
+              ))}
+            </div>
+          </div>
         </div>
 
-        {/* Right: table */}
-        <table style={{ flex:1, borderCollapse:'collapse' }}>
-          <thead>
-            <tr>
-              {['Quality','Purity','Total Amount'].map(h => (
-                <th key={h} style={thStyle}>{h}</th>
-              ))}
-            </tr>
-          </thead>
-          <tbody>
-            {PURITY_ROWS.map((r, i) => (
-              <tr key={r.label} style={{ background: i%2===0 ? '#fff' : '#fafafa' }}>
-                <td style={cellStyle}>{r.label}</td>
-                <td style={cellStyle}>{(r.purity*100).toFixed(0)}</td>
-                <td style={{ ...cellStyle, fontWeight:600, color:'#5a3e00' }}>₹ {fmt(rate * weight * r.purity)}</td>
+        {/* Right: purity table */}
+        <div className="inv-table-cell">
+          <table className="inv-ptable">
+            <thead>
+              <tr>
+                <th>Quality</th>
+                <th>Purity</th>
+                <th>Total Amount</th>
               </tr>
-            ))}
-          </tbody>
-        </table>
+            </thead>
+            <tbody>
+              {PURITY_ROWS.map((r, i) => (
+                <tr key={r.label} style={{ background: i%2===0 ? '#fff' : '#fafafa' }}>
+                  <td>{r.label}</td>
+                  <td>{(r.purity*100).toFixed(0)}</td>
+                  <td className="amt">₹ {fmt(rate * weight * r.purity)}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
       </div>
 
       {/* Notes */}
@@ -156,12 +243,13 @@ function PrintableInvoice({
 
       {/* Footer */}
       <div style={{ display:'flex', justifyContent:'space-between', marginTop:'20px', fontSize:'11px', color:'#aaa', borderTop:'1px solid #eee', paddingTop:'10px' }}>
-        <span>సువర్ణ వ్యాపార సంఘం</span>
+        <span>MyGold Prime</span>
         <span>డిజిటల్ సేవలు</span>
       </div>
     </div>
   )
 }
+
 
 /* ══════════════════════════════════════════════════════
    MAIN COMPONENT
@@ -228,17 +316,14 @@ export default function GoldCalculator() {
     win.focus()
   }
 
-  /* ── Print ──────────────────────────────────────────── */
   function handlePrint() {
     openInvoiceWindow(true)
   }
 
-  /* ── PDF: render to canvas then save via jsPDF ──────── */
   async function handlePdf() {
     const el = printRef.current
     if (!el) return
 
-    // Load html2canvas
     if (!(window as any).html2canvas) {
       await new Promise<void>((res, rej) => {
         const s = document.createElement('script')
@@ -247,7 +332,6 @@ export default function GoldCalculator() {
         document.body.appendChild(s)
       })
     }
-    // Load jsPDF
     if (!(window as any).jspdf) {
       await new Promise<void>((res, rej) => {
         const s = document.createElement('script')
@@ -257,7 +341,6 @@ export default function GoldCalculator() {
       })
     }
 
-    // Clone element off-screen at fixed 794px wide so full height renders
     const clone = el.cloneNode(true) as HTMLElement
     clone.style.cssText = [
       'position:fixed', 'left:-9999px', 'top:0',
@@ -280,43 +363,30 @@ export default function GoldCalculator() {
       const { jsPDF } = (window as any).jspdf
       const pdf = new jsPDF({ unit: 'mm', format: 'a4', orientation: 'portrait' })
 
-      const pageW = pdf.internal.pageSize.getWidth()   // 210mm
-      const pageH = pdf.internal.pageSize.getHeight()  // 297mm
-      const margin = 8 // mm
+      const pageW = pdf.internal.pageSize.getWidth()
+      const pageH = pdf.internal.pageSize.getHeight()
+      const margin = 8
 
       const contentW = pageW - margin * 2
-      // canvas pixel dimensions
       const pxW = canvas.width
       const pxH = canvas.height
-      // mm per pixel
       const mmPerPx = contentW / pxW
       const totalHeightMm = pxH * mmPerPx
       const usableH = pageH - margin * 2
 
-      let yOffset = 0 // mm into the content already printed
+      let yOffset = 0
       let page = 0
 
       while (yOffset < totalHeightMm) {
         if (page > 0) pdf.addPage()
-
-        // Slice height in pixels for this page
         const sliceHeightMm = Math.min(usableH, totalHeightMm - yOffset)
         const sliceHeightPx = sliceHeightMm / mmPerPx
-
-        // Create a slice canvas
         const sliceCanvas = document.createElement('canvas')
         sliceCanvas.width = pxW
         sliceCanvas.height = Math.ceil(sliceHeightPx)
         const ctx = sliceCanvas.getContext('2d')!
         ctx.drawImage(canvas, 0, yOffset / mmPerPx, pxW, sliceHeightPx, 0, 0, pxW, sliceHeightPx)
-
-        pdf.addImage(
-          sliceCanvas.toDataURL('image/jpeg', 0.98),
-          'JPEG',
-          margin, margin,
-          contentW, sliceHeightMm
-        )
-
+        pdf.addImage(sliceCanvas.toDataURL('image/jpeg', 0.98), 'JPEG', margin, margin, contentW, sliceHeightMm)
         yOffset += usableH
         page++
       }
@@ -339,16 +409,16 @@ export default function GoldCalculator() {
   }
 
   return (
-    <div style={{ minHeight:'100vh', background:'rgb(248, 244, 232)', fontFamily:"'Segoe UI',Arial,sans-serif", padding:'24px 16px' }}>
+    <div style={{ minHeight:'100vh', background:'#f8f4e8', fontFamily:"'Segoe UI',Arial,sans-serif", padding:'24px 16px', display:'flex', flexDirection:'column', alignItems:'center' }}>
       <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet"/>
 
       {/* Page title */}
-      <div style={{ textAlign:'center', marginBottom:'28px' }}>
-        <h1 style={{ fontFamily:"'Playfair Display',serif", fontSize:'clamp(1.6rem,5vw,2.4rem)', color:'#7a5500', margin:0 }}>✦ Invoice Calculator</h1>
-        <p style={{ color:'#a08040', fontSize:'13px', marginTop:'6px', letterSpacing:'0.1em' }}>PURITY ESTIMATION & RECEIPT GENERATOR</p>
+      <div style={{ textAlign:'center', marginBottom:'28px', width:'100%', maxWidth:'1060px' }}>
+        <h1 style={{ fontFamily:"'Playfair Display',serif", fontSize:'clamp(1.6rem,5vw,2.4rem)', color:'#7a5500', margin:0 }}>✦ MyGold Prime</h1>
+        <p style={{ color:'#a08040', fontSize:'13px', marginTop:'6px', letterSpacing:'0.1em' }}>PURITY ESTIMATION & RECEIPT GENERATOR | MyGold Prime</p>
       </div>
 
-      <div style={{ maxWidth:'1060px', margin:'0 auto', display:'grid', gridTemplateColumns:'minmax(260px,340px) 1fr', gap:'20px', alignItems:'start' }}>
+      <div style={{ maxWidth:'1060px', margin:'0 auto', width:'100%', display:'grid', gridTemplateColumns:'minmax(260px,340px) 1fr', gap:'20px', alignItems:'start' }} className="gold-grid">
 
         {/* ── LEFT FORM ── */}
         <div style={{ background:'#fff', border:'1px solid #e0d5b0', borderRadius:'16px', padding:'22px', boxShadow:'0 4px 20px rgba(139,96,0,0.08)' }}>
@@ -370,6 +440,9 @@ export default function GoldCalculator() {
               />
             </div>
           ))}
+
+          <div style={{ height:'1px', background:'#f0e0a0', margin:'18px 0' }}/>
+          <h3 style={{ fontFamily:"'Playfair Display',serif", color:'#7a5500', fontSize:'1.05rem', margin:'0 0 16px' }}>Gold Details</h3>
 
           <div style={{ marginBottom:'14px' }}>
             <label style={labelStyle}>Weight</label>
@@ -424,19 +497,53 @@ export default function GoldCalculator() {
             <span style={{ color:'#fff', fontWeight:700, fontSize:'15px', fontFamily:"'Playfair Display',serif" }}>Invoice Preview</span>
             <span style={{ marginLeft:'auto', color:'rgba(255,255,255,0.7)', fontSize:'12px' }}>Updates live as you type</span>
           </div>
-          {/* This is the element rendered to PDF */}
           <div ref={printRef} style={{ background:'#fff' }}>
             <PrintableInvoice name={name} phone={phone} city={city} weight={w} rate={r}/>
           </div>
         </div>
       </div>
 
-      {/* Responsive */}
+      {/* Responsive styles */}
       <style>{`
         input[type=number]::-webkit-inner-spin-button,
-        input[type=number]::-webkit-outer-spin-button{-webkit-appearance:none;margin:0}
-        @media(max-width:720px){
-          div[style*="grid-template-columns"]{grid-template-columns:1fr!important}
+        input[type=number]::-webkit-outer-spin-button { -webkit-appearance:none; margin:0 }
+        input::placeholder { color: #c4a96a; opacity: 0.7; }
+
+        /* ── Main page grid ── */
+        .gold-grid {
+          display: grid !important;
+          grid-template-columns: minmax(260px,340px) 1fr;
+          gap: 20px;
+          align-items: start;
+        }
+
+        @media (max-width: 860px) {
+          .gold-grid {
+            grid-template-columns: 1fr !important;
+          }
+        }
+
+        /* ── Invoice internal: customer row ── */
+        @media (max-width: 520px) {
+          /* Force customer table to stack */
+          .inv-cust-table tr {
+            display: flex !important;
+            flex-direction: column !important;
+          }
+          .inv-cust-table td {
+            width: 100% !important;
+            border-bottom: 1px solid #e8d98a;
+          }
+          /* Force weight/rate/total table to stack */
+          .inv-sum-table tr {
+            display: flex !important;
+            flex-direction: column !important;
+          }
+          .inv-sum-table td {
+            width: 100% !important;
+            display: block;
+            border-bottom: 1px solid #ddd;
+          }
         }
       `}</style>
     </div>

@@ -29,6 +29,10 @@ body {
   min-width: 320px;
   min-height: 100vh;
   background-color: rgb(248, 244, 232);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
 }
 
 h1 {
