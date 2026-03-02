@@ -8,7 +8,7 @@ const PURITY_ROWS = [
   { label: 'Hall Mark',          purity: 0.88 },
   { label: '916 KDM/Machine',    purity: 0.85 },
   { label: 'KDM/Manual',         purity: 0.80 },
-  { label: 'Non KDM',            purity: 0.75 },
+  { label: 'KDM',            purity: 0.75 },
 ]
 
 const NOTES = [
@@ -36,7 +36,7 @@ function PrintableInvoice({
   const IMG_DATA = [
     { src: image1, label: '916 KDM' },
     { src: image2, label: 'KDM' },
-    { src: image3, label: 'Non KDM' },
+    { src: image3, label: 'KDM' },
   ]
 
   const theadRef = useRef<HTMLTableSectionElement>(null)
